@@ -332,6 +332,8 @@ input[type=checkbox],input[type=radio]{accent-color:var(--ui-primary)}
     .check-accordion summary { background: var(--ui-card); border-bottom: 1px solid var(--line); font-weight: 700; min-height: 44px; }
     .row-item { border-top: 1px solid var(--line); }
     .reference-image { border-radius: var(--ui-r-card); border: 1px solid var(--ui-gray-300); }
+    .step { cursor: pointer; }
+    .step:focus-visible { outline: var(--ui-focus); outline-offset: 2px; }
     .stepper { background: var(--ui-gray-100); border: 1px solid var(--ui-gray-100); border-radius: var(--ui-r-tile); padding: 4px; gap: 4px; }
     .step { min-height: 44px; border-radius: 9px; font-weight: 600; font-size: .875rem; color: var(--muted); }
     .step span { background: var(--ui-gray-300); color: var(--ink); font-weight: 600; }
@@ -992,6 +994,13 @@ el('#saveDraftBtn').addEventListener('click', () => { saveDraft(); alert('Draft 
 el('#resetDraftBtn').addEventListener('click', resetDraft);
 el('#nextBtn').addEventListener('click', nextStep);
 el('#prevBtn').addEventListener('click', prevStep);
+// Stepper bebas diklik: semua langkah bisa dibuka tanpa terkunci field wajib (validasi tetap di tombol Berikutnya).
+els('[data-step-indicator]').forEach(node => {
+  const go = () => { const n = Number(node.dataset.stepIndicator); if (n === state.step) return; state.step = n; renderAll(); window.scrollTo({top:0,behavior:'instant'}); };
+  node.setAttribute('role','button'); node.setAttribute('tabindex','0');
+  node.addEventListener('click', go);
+  node.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+});
 el('#printBtn').addEventListener('click', () => window.print());
 el('#downloadJpgBtn').addEventListener('click', downloadJpg);
 </script>
